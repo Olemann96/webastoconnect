@@ -8,6 +8,7 @@ from homeassistant.components.binary_sensor import BinarySensorEntityDescription
 from homeassistant.components.number import NumberEntityDescription
 from homeassistant.components.sensor import SensorEntityDescription
 from homeassistant.components.switch import SwitchEntityDescription
+from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import EntityDescription
 from homeassistant.helpers.update_coordinator import (
     CoordinatorEntity,
@@ -124,16 +125,18 @@ class WebastoBaseEntity(CoordinatorEntity[DataUpdateCoordinator[None]]):
         )
 
         settings = self._cloud.devices[self._device_id].settings or {}
+        hw_version = settings.get("hw_version", "Unknown")
+        sw_version = settings.get("sw_version")
 
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, str(self._device_id))},
-            "name": self._device_name,
-            "model": "ThermoConnect",
-            "manufacturer": "Webasto",
-            "hw_version": settings.get("hw_version", "Unknown"),
-            "sw_version": settings.get("sw_version", "Unknown"),
-            "configuration_url": "https://my.webastoconnect.com",
-        }
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, str(self._device_id))},
+            name=self._device_name,
+            model="ThermoConnect",
+            manufacturer="Webasto",
+            hw_version=str(hw_version) if hw_version is not None else None,
+            sw_version=str(sw_version) if sw_version is not None else None,
+            configuration_url="https://my.webastoconnect.com",
+        )
 
     @property
     def _device(self) -> WebastoDevice:

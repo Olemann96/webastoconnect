@@ -4,6 +4,18 @@
 
 This integration provides support for Webasto ThermoConnect devices.
 
+## Fork changelog
+
+### 1.2.2 — 2026-12-23
+
+Home Assistant compatibility fixes, verified against the source of the working installation on Core 2026.12.2.
+
+- Use the config-entry-scoped device registry lookup when available and keep the legacy lookup for older Core versions.
+- Supply hardware and software versions as strings or null in `DeviceInfo`.
+- Use the manifest's `cloud_polling` classification by removing the deprecated config-flow constant.
+
+Original project by Malene Trab ([MTrab/webastoconnect](https://github.com/MTrab/webastoconnect)). This fork is distributed under the [GNU GPL v3](LICENSE).
+
 # Please note
 Webasto <b>DOES NOT</b> provide any public API or documentation for it, so I cannot provide any guarantees that this will continue to work long-term.
 
